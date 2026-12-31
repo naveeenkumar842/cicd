@@ -43,3 +43,33 @@ jobs:
             cd ${{ secrets.DEPLOY_PATH }}
             docker compose down || true
             docker compose up --build -d
+
+
+        
+
+name : django-cicd-pipeline
+
+on:
+   push:
+       branches:
+           - master
+
+jobs:
+    build-test:
+        runs-on: ubuntu-latest
+
+        steps:
+          - name: checkout code
+            uses: actions/checkout@v4
+
+          - name: setup python
+            uses: actions/setup-python@v5
+
+          - name: install dependencies
+            run: |
+                pip install -r requirements.txt
+
+          - name: run tests
+            run: |
+                 python manage.py test
+                
